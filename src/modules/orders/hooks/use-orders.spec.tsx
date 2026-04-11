@@ -1,6 +1,7 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
+import { OrderStatus } from '@/lib/types';
 import { fetchOrders } from '../services/orders.service';
 import { useOrders } from './use-orders';
 
@@ -14,11 +15,20 @@ function createWrapper(client: QueryClient) {
   };
 }
 
+const mockOrder = {
+  id: 'o-1',
+  status: OrderStatus.PENDING,
+  customerName: 'João Silva',
+  customerPhone: '11999999999',
+  customerAddress: 'Rua Exemplo, 123',
+  tenantId: 't-1',
+  createdAt: new Date().toISOString(),
+  updatedAt: new Date().toISOString(),
+};
+
 describe('useOrders', () => {
   it('loads orders via TanStack Query', async () => {
-    jest
-      .mocked(fetchOrders)
-      .mockResolvedValue([{ id: 'o-1', status: 'PENDING' }]);
+    jest.mocked(fetchOrders).mockResolvedValue([mockOrder]);
 
     const client = new QueryClient({
       defaultOptions: { queries: { retry: false } },
@@ -29,6 +39,6 @@ describe('useOrders', () => {
     });
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(result.current.data).toEqual([{ id: 'o-1', status: 'PENDING' }]);
+    expect(result.current.data).toEqual([mockOrder]);
   });
 });
