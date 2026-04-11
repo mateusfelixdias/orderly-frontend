@@ -1,13 +1,5 @@
-import Link from 'next/link';
+import { redirect } from 'next/navigation';
 
 export default function Home() {
-  return (
-    <main style={{ padding: '2rem' }}>
-      <h1>Orderly</h1>
-      <p>SaaS de pedidos e entregas — estrutura base.</p>
-      <nav>
-        <Link href="/orders">Pedidos</Link>
-      </nav>
-    </main>
-  );
+  redirect('/dashboard');
 }
